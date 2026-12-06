@@ -6,8 +6,10 @@ export default function Footer() {
   return (
     <>
       <footer className="site-footer" style={{ 
-        background: "linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%)",
+        background: "#011537",
         marginTop: 0,
+        position: "relative",
+        overflow: "hidden",
         borderTop: "3px solid #ff8ab0"
       }}>
       <Container maxW="100%" px={{ base: 4, md: 8 }} py={6}>
@@ -405,6 +407,18 @@ export default function Footer() {
           </Text>
         </Flex>
       </Container>
+      <Image
+        src="/icone_footer_externe.png"
+        alt=""
+        aria-hidden="true"
+        position="absolute"
+        right={{ base: "-40px", md: "-90px" }}
+        bottom={{ base: "-50px", md: "-110px" }}
+        w={{ base: "180px", md: "380px" }}
+        pointerEvents="none"
+        userSelect="none"
+        opacity={0.18}
+      />
     </footer>
     </>
   );

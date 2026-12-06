@@ -376,7 +376,7 @@ a:hover {
    ========================================================================== */
 
 .site-footer {
-  background-color: var(--rbe-red);
+  background-color: #011537;
   color: #fff;
   margin: 0;
   padding: 32px var(--mobile-gutter);

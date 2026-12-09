@@ -6,7 +6,7 @@ import {
   Text,
   Box,
   Image,
-  SimpleGrid,
+  Flex,
   Button,
   Badge,
   Spinner,
@@ -174,41 +174,48 @@ export default function Vehicles() {
           </Alert>
         )}
 
-        <SimpleGrid columns={{ base: 1, md: 2, lg: 3 }} spacing={6}>
-          {vehicles.map((vehicle) => {
-            const isAnniversary920 = ENABLE_ANNIVERSARY_920 && vehicle.parc === "920";
-
-            return (
-            <Box
+        <VStack spacing={6} align="stretch">
+          {vehicles.map((vehicle) => (
+            <Flex
               key={vehicle.parc}
-              border="1px solid"
-              borderColor={isAnniversary920 ? "rgba(255,255,255,0.24)" : "gray.200"}
-              borderRadius="md"
+              direction={{ base: "column", md: "row" }}
+              gap={{ base: 4, md: 8 }}
+              p={{ base: 4, md: 6 }}
+              borderRadius="2xl"
               overflow="hidden"
-              p={4}
-              bg={isAnniversary920 ? "linear-gradient(135deg, #7d0530 0%, #9f063a 54%, #5b0326 100%)" : "white"}
-              color={isAnniversary920 ? "white" : "inherit"}
-              shadow={isAnniversary920 ? "xl" : "sm"}
-              _hover={{ shadow: isAnniversary920 ? "2xl" : "md", transform: isAnniversary920 ? "translateY(-2px)" : "none" }}
-              transition="all 0.2s"
               position="relative"
+              bg="linear-gradient(135deg, #7d0530 0%, #9f063a 54%, #5b0326 100%)"
+              color="white"
+              boxShadow="0 0 30px rgba(220, 38, 38, 0.4), 0 0 60px rgba(220, 38, 38, 0.2)"
+              _before={{
+                content: '""',
+                position: "absolute",
+                inset: 0,
+                borderRadius: "2xl",
+                padding: "2px",
+                background: "linear-gradient(135deg, var(--rbe-red), #000000, var(--rbe-red))",
+                WebkitMask: "linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0)",
+                WebkitMaskComposite: "xor",
+                maskComposite: "exclude",
+                pointerEvents: "none"
+              }}
+              _hover={{ transform: "translateY(-2px)" }}
+              transition="all 0.2s"
             >
-              <Box position="relative">
+              <Box position="relative" flexShrink={0} w={{ base: "100%", md: "40%" }} h={{ base: "200px", md: "220px" }} borderRadius="lg" overflow="hidden" boxShadow="md">
                 <Image
                   src={vehicle.thumbnailImage || defaultImages[vehicle.parc]?.[0] || "/assets/photos/p1-960.jpg"}
                   alt={vehicle.modele}
                   htmlWidth={960}
                   htmlHeight={640}
                   objectFit="cover"
+                  position="absolute"
+                  inset={0}
                   w="100%"
-                  h="200px"
-                  mb={4}
-                  borderRadius="md"
+                  h="100%"
                   loading="lazy"
                   decoding="async"
                 />
-                
-                {/* Badge 25 ans pour le 920 */}
                 {ENABLE_ANNIVERSARY_920 && vehicle.parc === "920" && (
                   <Badge
                     position="absolute"
@@ -227,60 +234,59 @@ export default function Vehicles() {
                   </Badge>
                 )}
               </Box>
-              
-              {vehicle.marque && (
-                <Text fontSize="xs" color={isAnniversary920 ? "whiteAlpha.800" : "gray.500"} mb={1} fontWeight="500">
-                  {vehicle.marque}
-                  {vehicle.type && ` • ${vehicle.type}`}
-                </Text>
-              )}
-              
-              <Heading as="h2" size="md" mb={2}>
-                {vehicle.modele}
-              </Heading>
-              
-              <Text color={isAnniversary920 ? "whiteAlpha.900" : "gray.600"} fontSize="sm" mb={1}>
-                <strong>Parc :</strong> {vehicle.parc}
-              </Text>
-              
-              {vehicle.immat ? (
-                <Box mb={3}>
-                  <Text color={isAnniversary920 ? "whiteAlpha.900" : "gray.600"} fontSize="sm" mb={1} fontWeight="bold">
-                    Immatriculation :
-                  </Text>
-                  <LicensePlatePreview value={vehicle.immat} />
-                </Box>
-              ) : (
-                <Text color={isAnniversary920 ? "whiteAlpha.900" : "gray.600"} fontSize="sm" mb={1}>
-                  <strong>Immatriculation :</strong> Non renseignée
-                </Text>
-              )}
-              
-              <Text color={isAnniversary920 ? "whiteAlpha.900" : "gray.600"} fontSize="sm" mb={1}>
-                <strong>État :</strong> {vehicle.etat}
-              </Text>
-              
-              {vehicle.miseEnCirculation && (
-                <Text color={isAnniversary920 ? "whiteAlpha.900" : "gray.600"} fontSize="sm" mb={4}>
-                  <strong>Mise en circulation :</strong> {new Date(vehicle.miseEnCirculation).getFullYear()}
-                </Text>
-              )}
 
-              <Link to={`/vehicles/${vehicle.parc}`}>
-                <Button colorScheme={isAnniversary920 ? "whiteAlpha" : "teal"} bg={isAnniversary920 ? "white" : undefined} color={isAnniversary920 ? "#7d0530" : undefined} size="sm">
-                  Voir les détails
-                </Button>
-              </Link>
-              
-              {vehicle.synced_from === 'intranet' && (
-                <Text fontSize="xs" color="green.500" mt={2}>
-                  🔄 Synchronisé depuis l'intranet
-                </Text>
-              )}
-            </Box>
-            );
-          })}
-        </SimpleGrid>
+              <Box flex={1} display="flex" flexDirection="column" justifyContent="center" position="relative" zIndex={1}>
+                {vehicle.marque && (
+                  <Text fontSize="xs" color="whiteAlpha.800" mb={1} fontWeight="500">
+                    {vehicle.marque}
+                    {vehicle.type && ` • ${vehicle.type}`}
+                  </Text>
+                )}
+
+                <Heading as="h2" size="md" mb={1}>
+                  {vehicle.modele}
+                </Heading>
+
+                <Flex wrap="wrap" columnGap={5} rowGap={1} align="center" mb={2}>
+                  <Text color="whiteAlpha.900" fontSize="sm">
+                    <strong>Parc :</strong> {vehicle.parc}
+                  </Text>
+                  <Text color="whiteAlpha.900" fontSize="sm">
+                    <strong>État :</strong> {vehicle.etat}
+                  </Text>
+                  {vehicle.miseEnCirculation && (
+                    <Text color="whiteAlpha.900" fontSize="sm">
+                      <strong>Mise en circulation :</strong> {new Date(vehicle.miseEnCirculation).getFullYear()}
+                    </Text>
+                  )}
+                  {vehicle.immat ? (
+                    <Box transform="scale(0.8)" transformOrigin="left center" mr="-12px">
+                      <LicensePlatePreview value={vehicle.immat} />
+                    </Box>
+                  ) : (
+                    <Text color="whiteAlpha.900" fontSize="sm">
+                      <strong>Immatriculation :</strong> Non renseignée
+                    </Text>
+                  )}
+                </Flex>
+
+                <Box>
+                  <Link to={`/vehicles/${vehicle.parc}`}>
+                    <Button bg="white" color="#7d0530" _hover={{ bg: "whiteAlpha.900" }} size="sm">
+                      Voir les détails
+                    </Button>
+                  </Link>
+                </Box>
+
+                {vehicle.synced_from === 'intranet' && (
+                  <Text fontSize="xs" color="green.200" mt={2}>
+                    🔄 Synchronisé depuis l'intranet
+                  </Text>
+                )}
+              </Box>
+            </Flex>
+          ))}
+        </VStack>
 
         {vehicles.length === 0 && !loading && (
           <Text textAlign="center" color="gray.500" py={8}>

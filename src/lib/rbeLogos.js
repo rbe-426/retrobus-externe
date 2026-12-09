@@ -1,15 +1,15 @@
-const RBE_LOGOS_BASE = "/assets/logos_assets_rbe";
+// Chemins des logos RBE (dossier public/assets/branding)
+const BASE = "/assets/branding";
 
 export const RBE_LOGOS = Object.freeze({
-  anniversaryCard: `${RBE_LOGOS_BASE}/rbe_complet_nofr.png`,
-  classicFullWhite: `${RBE_LOGOS_BASE}/rbe-classic-full-white.png`,
-  shortWhite: `${RBE_LOGOS_BASE}/rbe-short-white.png`,
-  standard: `${RBE_LOGOS_BASE}/rbe-logo.svg`,
-  footer: `${RBE_LOGOS_BASE}/rbe-footer.png`,
+  anniversaryCard: `${BASE}/rbe_complet_nofr.png`,
+  classicFullWhite: `${BASE}/RBE%20CLASSIQUE%20FULL%20BLANC.png`,
+  shortWhite: `${BASE}/RBE%20RACCOURCI%20BLANC.png`,
+  standard: `${BASE}/rbe_logo.svg`,
+  footer: `${BASE}/rbe_footer.png`,
+  urbexIcon: `${BASE}/urbex-icon.svg`,
+  footerDive: `${BASE}/icone_footer_externe.png`,
   legacy: {
-    classicFullWhite: "/assets/RBE%20CLASSIQUE%20FULL%20BLANC.png",
-    shortWhite: "/assets/RBE%20RACCOURCI%20BLANC.png",
-    standard: "/assets/rbe_logo.svg",
-    footer: "/assets/rbe_footer.png",
+    standard: `${BASE}/rbe_logo.svg`,
   },
 });

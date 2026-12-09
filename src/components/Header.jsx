@@ -22,8 +22,8 @@ const EnvelopeIcon = ({ size = 28 }) => (
   </svg>
 );
 
-const HEADER_BG = "/assets/header.jpg";
-const OCTOBER_ROSE_HEADER_BG = "/assets/header_octobrose.png";
+const HEADER_BG = "/assets/headers/header.jpg";
+const OCTOBER_ROSE_HEADER_BG = "/assets/headers/header_octobrose.png";
 
 export default function Header() {
   const isOctoberRose = isOctoberRoseActive();

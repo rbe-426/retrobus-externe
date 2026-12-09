@@ -13,13 +13,13 @@ import {
   Container, Flex, useColorModeValue, IconButton
 } from "@chakra-ui/react";
 import { HamburgerIcon } from "@chakra-ui/icons";
-import logoDefault from "../assets/rbe_logo.svg";
+import logoDefault from "../assets/branding/rbe_logo.svg";
 import Navbar from "./Navbar.jsx";
 import CompatImg from "./CompatImg.jsx";
 import { getEventModeConfig, EVENT_TYPES } from "../utils/eventModeConfig.js";
 
-const LOGO_PATH = "/assets/rbe_logo.svg";
-const EVENT_HEADER_BG = "/assets/header_jep.png"; // Header spécial événement
+const LOGO_PATH = "/assets/branding/rbe_logo.svg";
+const EVENT_HEADER_BG = "/assets/headers/header_jep.png"; // Header spécial événement
 
 export default function EventHeader({ onNewsletterClick, navDisclosure }) {
   const [eventConfig, setEventConfig] = useState(null);

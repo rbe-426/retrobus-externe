@@ -48,7 +48,7 @@ import {
 } from '@chakra-ui/react';
 import { FiCheckCircle, FiUser, FiEdit3, FiFileText, FiCheck, FiAlertCircle } from 'react-icons/fi';
 import SignatureCanvas from 'react-signature-canvas';
-import rbeLogo from '../assets/rbe_pn.png';
+import rbeLogo from '../assets/branding/rbe_pn.png';
 
 const DEFAULT_API_BASE_URL = (import.meta.env.VITE_API_URL || '').replace(/\/+$/, '');
 const KNOWN_API_FALLBACKS = [

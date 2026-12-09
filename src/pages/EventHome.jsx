@@ -10,7 +10,7 @@ import {
   FiCalendar, FiMapPin, FiClock, FiUsers, FiInfo, FiChevronLeft, FiChevronRight
 } from "react-icons/fi";
 import { getEventModeConfig, EVENT_TYPES } from "../utils/eventModeConfig.js";
-import pageBg from "../assets/logo_arriere_plan.svg";
+import pageBg from "../assets/branding/logo_arriere_plan.svg";
 import Home from "./Home.jsx";
 
 export default function EventHome() {

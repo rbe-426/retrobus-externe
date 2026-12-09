@@ -499,6 +499,8 @@ export default function VehicleDetails({ force920Anniversary = false }) {
     setSelectedImage(i => (i + 1) % galleryImages.length);
   };
 
+  const heroImage = galleryImages[selectedImage] || displayBg;
+
   return (
     <Box
       className="vehicle-detail-landing"
@@ -507,158 +509,104 @@ export default function VehicleDetails({ force920Anniversary = false }) {
       minHeight="calc(100vh - var(--header-h) - var(--nav-h))"
       marginLeft="calc(-50vw + 50%)"
       marginRight="calc(-50vw + 50%)"
-      style={{
-        backgroundImage: `url("${displayBg}")`,
-        backgroundSize: 'cover',
-        backgroundPosition: backgroundPosition,
-        backgroundRepeat: 'no-repeat'
-      }}
+      bg="radial-gradient(circle at 18% 12%, rgba(159,6,58,0.72) 0%, transparent 32%), linear-gradient(135deg, #5b0326 0%, #7d0530 48%, #0f172a 100%)"
+      overflow="hidden"
     >
-      {/* overlay sombre au-dessus du fond */}
-      <Box position="absolute" inset={0} bg="blackAlpha.600" zIndex={1} />
-
-      {/* Contenu par-dessus l'overlay */}
-      <Box position="relative" zIndex={2} py={8}>
-        <Container maxW="7xl">
-          {/* Navigation */}
-          <Button
-            as={Link}
-            to="/parc"
-            leftIcon={<FiArrowLeft />}
-            mb={6}
-            colorScheme="whiteAlpha"
-            variant="solid"
-            bg="whiteAlpha.200"
-            _hover={{ bg: "whiteAlpha.300" }}
-            color="white"
-          >
+      <Box position="absolute" inset={0} bg="blackAlpha.200" />
+      <Container maxW="100%" position="relative" zIndex={1} px={{ base: 4, md: 8 }} py={{ base: 5, md: 12 }}>
+        <Flex justify="space-between" align="center" gap={4} mb={{ base: 5, md: 8 }} wrap="wrap">
+          <ChakraImage src="/assets/branding/RBE RACCOURCI BLANC.png" alt="RétroBus Essonne" h={{ base: "64px", md: "104px" }} w="auto" />
+          <Button as={Link} to="/parc" leftIcon={<FiArrowLeft />} size={{ base: "sm", md: "md" }} colorScheme="whiteAlpha" variant="solid">
             Retour aux véhicules
           </Button>
+        </Flex>
 
-          {/* Banderole d'événement */}
-          <EventBanner events={events} />
+        <EventBanner events={events} />
 
-          {/* En-tête directement sur l'image de fond */}
-          <VStack align="start" spacing={4} mb={6}>
-            <HStack>
-              {/* 2) Utiliser regYear au lieu de miseEnCirc */}
+        <SimpleGrid columns={{ base: 1, lg: 2 }} spacing={{ base: 6, lg: 12 }} alignItems="center">
+          <VStack align="start" spacing={{ base: 3, md: 5 }} color="white">
+            <HStack spacing={3} wrap="wrap">
               {regYear && (
-                <Badge colorScheme="blue" fontSize="md" px={3} py={1} bg="blue.500" color="white">
+                <Badge bg="whiteAlpha.200" color="white" px={3} py={1} borderRadius="full" fontSize={{ base: "xs", md: "sm" }} fontWeight="800">
                   {regYear}
                 </Badge>
               )}
-              {vehicle.immat && (
-                <Box>
-                  <ChakraImage
-                    src={`${API_BASE_URL}/public/plaque/${vehicle.immat.replace(/\s+/g, '-')}`}
-                    alt={vehicle.immat}
-                    maxH="45px"
-                    h="auto"
-                    borderRadius="4px"
-                    boxShadow="md"
-                    fallback={
-                      <Badge colorScheme="green" fontSize="md" px={3} py={1} bg="green.500" color="white">
-                        {vehicle.immat}
-                      </Badge>
-                    }
-                  />
-                </Box>
-              )}
               {vehicle.etat && (
-                <Badge colorScheme="orange" fontSize="md" px={3} py={1} bg="orange.500" color="white">
+                <Badge bg="whiteAlpha.200" color="white" px={3} py={1} borderRadius="full" fontSize={{ base: "xs", md: "sm" }} fontWeight="800">
                   {vehicle.etat}
                 </Badge>
               )}
             </HStack>
-            <Heading as="h1" size="2xl" color="white" textShadow="2px 2px 4px rgba(0,0,0,0.8)">
+            <Heading as="h1" fontSize={{ base: "3xl", sm: "4xl", md: "5xl", lg: "6xl" }} lineHeight={{ base: "1", md: "0.95" }} textShadow="0 2px 0 #5b0326, 0 0 28px rgba(15,23,42,0.65)">
               {fullTitle}
             </Heading>
             {vehicle.subtitle && (
-              <Text fontSize="xl" color="white" fontWeight="medium" textShadow="1px 1px 2px rgba(0,0,0,0.8)">
+              <Text fontSize={{ base: "md", md: "2xl" }} fontWeight="700" opacity={0.95}>
                 {vehicle.subtitle}
               </Text>
             )}
+            {vehicle.immat && (
+              <ChakraImage
+                src={`${API_BASE_URL}/public/plaque/${vehicle.immat.replace(/\s+/g, '-')}`}
+                alt={vehicle.immat}
+                maxH="45px"
+                h="auto"
+                borderRadius="4px"
+                boxShadow="md"
+                fallback={
+                  <Badge bg="whiteAlpha.300" color="white" fontSize="md" px={3} py={1}>
+                    {vehicle.immat}
+                  </Badge>
+                }
+              />
+            )}
           </VStack>
 
-          <SimpleGrid columns={{ base: 1, lg: 3 }} spacing={6}>
-            {/* Galerie photos compacte */}
-            <Box>
-              <Heading as="h2" size="lg" mb={4} color="white" textShadow="2px 2px 4px rgba(0,0,0,0.8)">
-                Photos
-              </Heading>
-              
-              {/* Image principale réduite */}
-              {galleryImages.length > 0 && (
-                <Box position="relative" mb={3}>
-                  <ChakraImage
-                    src={galleryImages[selectedImage]}
-                    alt={`${fullTitle} - Photo ${selectedImage + 1}`}
-                    borderRadius="md"
-                    width="100%"
-                    height="200px"
-                    objectFit="cover"
-                    cursor="pointer"
-                    onClick={onOpen}
-                    transition="transform 0.2s"
-                    _hover={{ transform: "scale(1.02)" }}
-                    border="2px solid white"
-                    onError={(e) => {
-                      if (e.currentTarget.src !== DEFAULT_VEHICLE_BG) {
-                        e.currentTarget.src = DEFAULT_VEHICLE_BG;
-                      }
-                    }}
-                  />
-                  
-                  {/* Navigation des images */}
-                  {galleryImages.length > 1 && (
-                    <>
-                      <IconButton
-                        position="absolute"
-                        left={2}
-                        top="50%"
-                        transform="translateY(-50%)"
-                        icon={<FiChevronLeft />}
-                        onClick={prevImage}
-                        bg="blackAlpha.600"
-                        color="white"
-                        _hover={{ bg: "blackAlpha.800" }}
-                        size="sm"
-                        aria-label="Image précédente"
-                      />
-                      <IconButton
-                        position="absolute"
-                        right={2}
-                        top="50%"
-                        transform="translateY(-50%)"
-                        icon={<FiChevronRight />}
-                        onClick={nextImage}
-                        bg="blackAlpha.600"
-                        color="white"
-                        _hover={{ bg: "blackAlpha.800" }}
-                        size="sm"
-                        aria-label="Image suivante"
-                      />
-                    </>
-                  )}
-                </Box>
+          <Box>
+            <Box position="relative">
+              <ChakraImage
+                src={heroImage}
+                alt={`${fullTitle} - Photo ${selectedImage + 1}`}
+                borderRadius="xl"
+                boxShadow="0 24px 80px rgba(15,23,42,0.45)"
+                border="3px solid rgba(255,255,255,0.72)"
+                w="100%"
+                h={{ base: "220px", sm: "280px", md: "360px" }}
+                objectFit="cover"
+                cursor={galleryImages.length ? "pointer" : "default"}
+                onClick={galleryImages.length ? onOpen : undefined}
+                onError={(e) => {
+                  if (e.currentTarget.src !== DEFAULT_VEHICLE_BG) {
+                    e.currentTarget.src = DEFAULT_VEHICLE_BG;
+                  }
+                }}
+              />
+              {galleryImages.length > 1 && (
+                <>
+                  <IconButton position="absolute" left={2} top="50%" transform="translateY(-50%)" icon={<FiChevronLeft />} onClick={prevImage} bg="blackAlpha.600" color="white" _hover={{ bg: "blackAlpha.800" }} size="sm" aria-label="Image précédente" />
+                  <IconButton position="absolute" right={2} top="50%" transform="translateY(-50%)" icon={<FiChevronRight />} onClick={nextImage} bg="blackAlpha.600" color="white" _hover={{ bg: "blackAlpha.800" }} size="sm" aria-label="Image suivante" />
+                </>
               )}
+            </Box>
 
-              {/* Miniatures compactes */}
-              <SimpleGrid columns={3} spacing={1}>
+            {galleryImages.length > 1 && (
+              <SimpleGrid columns={{ base: 4, md: 6 }} spacing={2} mt={3}>
                 {galleryImages.map((src, index) => (
                   <ChakraImage
                     key={index}
                     src={src}
                     alt={`Miniature ${index + 1}`}
                     borderRadius="md"
-                    height="40px"
+                    h="52px"
+                    w="100%"
                     objectFit="cover"
                     cursor="pointer"
-                    border={selectedImage === index ? "2px solid" : "1px solid"}
-                    borderColor={selectedImage === index ? "blue.300" : "white"}
+                    border="2px solid"
+                    borderColor={selectedImage === index ? "white" : "whiteAlpha.300"}
+                    opacity={selectedImage === index ? 1 : 0.75}
                     onClick={() => setSelectedImage(index)}
                     transition="all 0.2s"
-                    _hover={{ borderColor: "blue.300" }}
+                    _hover={{ opacity: 1 }}
                     onError={(e) => {
                       if (e.currentTarget.src !== DEFAULT_VEHICLE_BG) {
                         e.currentTarget.src = DEFAULT_VEHICLE_BG;
@@ -667,56 +615,49 @@ export default function VehicleDetails({ force920Anniversary = false }) {
                   />
                 ))}
               </SimpleGrid>
-            </Box>
+            )}
+          </Box>
+        </SimpleGrid>
 
-            {/* Caractéristiques techniques - plus d'espace */}
-            <Box gridColumn={{ base: "1", lg: "2 / 4" }}>
-              <Heading as="h2" size="lg" mb={4} color="white" textShadow="2px 2px 4px rgba(0,0,0,0.8)">
+        {Array.isArray(vehicle.caracteristiques) && vehicle.caracteristiques.length > 0 && (
+          <Box mt={{ base: 10, md: 20 }} color="white">
+            <VStack spacing={{ base: 3, md: 4 }} textAlign="center" mb={{ base: 5, md: 8 }}>
+              <Badge bg="whiteAlpha.200" color="white" px={3} py={1} borderRadius="full" fontWeight="800">
+                Fiche technique
+              </Badge>
+              <Heading as="h2" fontSize={{ base: "xl", sm: "2xl", md: "4xl" }} lineHeight="1.05">
                 Caractéristiques techniques
               </Heading>
-              <SimpleGrid columns={{ base: 1, md: 2 }} spacing={3}>
-                {Array.isArray(vehicle.caracteristiques) && vehicle.caracteristiques.map((carac, index) => (
-                  <Flex key={index} justify="space-between" py={2} bg="blackAlpha.300" px={4} borderRadius="md">
-                    <Text fontWeight="medium" color="white" textShadow="1px 1px 2px rgba(0,0,0,0.8)" fontSize="sm">
-                      {toText(carac.label)}
-                    </Text>
-                    <Text color="white" fontWeight="semibold" textShadow="1px 1px 2px rgba(0,0,0,0.8)" fontSize="sm">
-                      {toText(carac.value)}
-                    </Text>
-                  </Flex>
-                ))}
-              </SimpleGrid>
-            </Box>
-          </SimpleGrid>
-
-          {/* Description et histoire en dessous */}
-          <SimpleGrid columns={{ base: 1, lg: 2 }} spacing={6} mt={8}>
-            {vehicle.description && (
-              <Box>
-                <Heading as="h2" size="lg" mb={4} color="white" textShadow="2px 2px 4px rgba(0,0,0,0.8)">
-                  Description
-                </Heading>
-                <Box bg="blackAlpha.300" p={6} borderRadius="md">
-                  <Text fontSize="md" lineHeight="tall" color="white" textShadow="1px 1px 2px rgba(0,0,0,0.8)">
-                    {vehicle.description}
+            </VStack>
+            <SimpleGrid columns={{ base: 1, md: 2 }} spacing={{ base: 2.5, md: 4 }} bg="rgba(15,23,42,0.34)" border="1px solid rgba(255,255,255,0.22)" borderRadius={{ base: "xl", md: "2xl" }} p={{ base: 4, md: 7 }} boxShadow="0 18px 55px rgba(15,23,42,0.25)" backdropFilter="blur(8px)">
+              {vehicle.caracteristiques.map((carac, index) => (
+                <Flex key={index} direction={{ base: "column", sm: "row" }} justify="space-between" gap={{ base: 1, sm: 4 }} align={{ base: "start", sm: "center" }} bg="whiteAlpha.200" border="1px solid rgba(255,255,255,0.16)" borderRadius="lg" px={{ base: 3, md: 4 }} py={{ base: 2.5, md: 3 }}>
+                  <Text fontSize={{ base: "xs", md: "md" }} fontWeight="700" color="whiteAlpha.800">
+                    {toText(carac.label)}
                   </Text>
-                </Box>
-              </Box>
-            )}
-
-            {vehicle.history && (
-              <Box>
-                <Heading as="h2" size="lg" mb={4} color="white" textShadow="2px 2px 4px rgba(0,0,0,0.8)">
-                  Histoire
-                </Heading>
-                <Box bg="blackAlpha.300" p={6} borderRadius="md">
-                  <Text fontSize="md" lineHeight="tall" color="white" textShadow="1px 1px 2px rgba(0,0,0,0.8)">
-                    {vehicle.history}
+                  <Text fontSize={{ base: "sm", md: "md" }} fontWeight="900" textAlign={{ base: "left", sm: "right" }}>
+                    {toText(carac.value)}
                   </Text>
-                </Box>
-              </Box>
-            )}
+                </Flex>
+              ))}
+            </SimpleGrid>
+          </Box>
+        )}
+
+        {(vehicle.description || vehicle.history) && (
+          <SimpleGrid columns={{ base: 1, lg: vehicle.description && vehicle.history ? 2 : 1 }} spacing={{ base: 4, md: 8 }} mt={{ base: 8, md: 16 }}>
+            {[['Description', vehicle.description], ['Histoire', vehicle.history]].filter(([, text]) => text).map(([title, text]) => (
+              <VStack key={title} align="start" spacing={{ base: 3, md: 4 }} color="white" bg="rgba(15,23,42,0.34)" border="1px solid rgba(255,255,255,0.22)" borderRadius={{ base: "xl", md: "2xl" }} p={{ base: 4, md: 7 }} boxShadow="0 18px 55px rgba(15,23,42,0.25)" backdropFilter="blur(8px)">
+                <Heading as="h2" fontSize={{ base: "xl", md: "3xl" }} lineHeight="1.08">
+                  {title}
+                </Heading>
+                <Text fontSize={{ base: "sm", md: "lg" }} lineHeight={{ base: "1.65", md: "1.75" }} opacity={0.94} whiteSpace="pre-line">
+                  {text}
+                </Text>
+              </VStack>
+            ))}
           </SimpleGrid>
+        )}
 
           {/* Modal plein écran */}
           <Modal isOpen={isOpen} onClose={onClose} size="6xl">
@@ -743,8 +684,7 @@ export default function VehicleDetails({ force920Anniversary = false }) {
             </ModalContent>
           </Modal>
 
-        </Container>
-      </Box>
+      </Container>
     </Box>
   );
 }

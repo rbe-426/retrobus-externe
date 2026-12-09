@@ -1,7 +1,7 @@
 ﻿import SEO from "../components/SEO";
 import { useState, useEffect } from "react";
 import { Box, Container, Heading, Text, Image, VStack, SimpleGrid, Button, Spinner, Flex } from "@chakra-ui/react";
-import brandingLogo from "../assets/retromerch_branding.svg";
+import brandingLogo from "../assets/branding/retromerch_branding.svg";
 import { getSiteConfig, getProducts } from "../lib/retromerchService";
 
 export default function RetroMerch() {

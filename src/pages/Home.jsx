@@ -4,14 +4,14 @@ import {
   Modal, ModalOverlay, ModalContent, ModalCloseButton, ModalBody, useDisclosure, Show, Hide, Badge
 } from "@chakra-ui/react";
 import { useState, useEffect } from "react";
-import pageBg from "../assets/logo_arriere_plan.svg";
+import pageBg from "../assets/branding/logo_arriere_plan.svg";
 import SEO, { jsonLdSchemas } from "../components/SEO";
 import { ENABLE_TEMPORARY_ANNIVERSARY_920 } from "../lib/featureFlags";
 import { RBE_LOGOS } from "../lib/rbeLogos";
 
-const ANNIVERSARY_HERO_BUS_IMAGE = "/assets/bus-25-ans.png";
+const ANNIVERSARY_HERO_BUS_IMAGE = "/assets/headers/bus-25-ans.png";
 const ANNIVERSARY_CARD_LOGO_IMAGE = RBE_LOGOS.anniversaryCard;
-const HOME_HERO_IMAGE = "/assets/hero.jpg";
+const HOME_HERO_IMAGE = "/assets/headers/hero.jpg";
 
 // Bloc temporaire pour l'anniversaire des 25 ans : ajuster ici la disposition du titre hero.
 const ANNIVERSARY_HERO_LAYOUT = Object.freeze({

@@ -21,7 +21,7 @@ export default function Footer() {
           <VStack align="start" spacing={4}>
             <Box>
               <Image 
-                src="/assets/rbe_footer.png" 
+                src="/assets/branding/rbe_footer.png" 
                 alt="RétroBus Essonne Logo"
                 htmlWidth={1174}
                 htmlHeight={166}
@@ -226,7 +226,7 @@ export default function Footer() {
               transition="all 0.2s"
             >
               <Image
-                src="/supporters/nedroma.png"
+                src="/assets/partners/nedroma.png"
                 alt="Groupe Nedroma"
                 h={{ base: "52px", md: "64px" }}
                 w="auto"
@@ -248,7 +248,7 @@ export default function Footer() {
               transition="all 0.2s"
             >
               <Image
-                src="/supporters/cars-soeur.png"
+                src="/assets/partners/cars-soeur.png"
                 alt="Cars Soeur – soutien"
                 h={{ base: "52px", md: "64px" }}
                 w="auto"
@@ -271,7 +271,7 @@ export default function Footer() {
               transition="all 0.2s"
             >
               <Image
-                src="/supporters/ville-ce.png"
+                src="/assets/partners/ville-ce.png"
                 alt="Ville de Corbeil-Essonnes"
                 h={{ base: "52px", md: "64px" }}
                 w="auto"
@@ -293,7 +293,7 @@ export default function Footer() {
               transition="all 0.2s"
             >
               <Image
-                src="/supporters/bnp-paribas.png"
+                src="/assets/partners/bnp-paribas.png"
                 alt="BNP Paribas"
                 h={{ base: "52px", md: "64px" }}
                 w="auto"
@@ -315,7 +315,7 @@ export default function Footer() {
               transition="all 0.2s"
             >
               <Image
-                src="/supporters/controleplus.png"
+                src="/assets/partners/controleplus.png"
                 alt="controleplus.fr - Contrôle technique de véhicules"
                 h={{ base: "52px", md: "64px" }}
                 w="auto"
@@ -338,7 +338,7 @@ export default function Footer() {
               transition="all 0.2s"
             >
               <Image
-                src="/supporters/partenaire2.png"
+                src="/assets/partners/partenaire2.png"
                 alt="Partenaire 2"
                 maxH="80px"
                 maxW="250px"
@@ -395,7 +395,7 @@ export default function Footer() {
               _hover={{ transform: "translateY(-2px) scale(1.08)", opacity: 0.85 }}
               transition="all 0.2s"
             >
-              <Image src="/assets/urbex-icon.svg" alt="URBEX" boxSize="28px" />
+              <Image src="/assets/branding/urbex-icon.svg" alt="URBEX" boxSize="28px" />
             </CLink>
           </HStack>
           
@@ -408,7 +408,7 @@ export default function Footer() {
         </Flex>
       </Container>
       <Image
-        src="/icone_footer_externe.png"
+        src="/assets/branding/icone_footer_externe.png"
         alt=""
         aria-hidden="true"
         position="absolute"

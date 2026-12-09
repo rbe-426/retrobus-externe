@@ -1,4 +1,4 @@
-import { Box, Button, Container, Flex, Heading, Icon, Image, SimpleGrid, Stack, Text, VStack } from '@chakra-ui/react';
+﻿import { Box, Button, Container, Flex, Heading, Icon, Image, SimpleGrid, Stack, Text, VStack } from '@chakra-ui/react';
 import { FiArrowUpRight, FiBriefcase, FiMapPin, FiTool, FiTruck } from 'react-icons/fi';
 import SEO from '../components/SEO';
 
@@ -7,29 +7,29 @@ const partnerGroups = [
     title: 'Partenaires institutionnels',
     accent: '#10b981',
     partners: [
-      { name: 'Ville de Corbeil-Essonnes', domain: 'Collectivité territoriale', partnership: 'Partenaire institutionnel', actions: 'Accompagne les projets portés par l’association.', logo: '/supporters/page partenaire/corbeil_partenaire.webp', url: 'https://www.corbeil-essonnes.fr/' },
+      { name: 'Ville de Corbeil-Essonnes', domain: 'Collectivité territoriale', partnership: 'Partenaire institutionnel', actions: 'Accompagne les projets portés par l’association.', logo: '/assets/partners/page/corbeil_partenaire.webp', url: 'https://www.corbeil-essonnes.fr/' },
     ],
   },
   {
     title: 'Transport et mobilité',
     accent: '#3b82f6',
     partners: [
-      { name: 'Groupe Nedroma', domain: 'Transport et mobilité', partnership: 'Partenaire de RétroBus Essonne', actions: 'Projet de préservation du Citaro à travers sa filiale Cars Soeur.', logo: '/supporters/page partenaire/logo_nedroma_color_small-n-294w.png', url: 'https://www.nedroma.fr/' },
-      { name: 'Cars Soeur', domain: 'Mobilité et transport de voyageurs', partnership: 'Partenaire de RétroBus Essonne', actions: 'Assistance et mise à disposition technique.', logo: '/supporters/page partenaire/cars soeur logo.png', url: 'https://www.cars-soeur.com/' },
+      { name: 'Groupe Nedroma', domain: 'Transport et mobilité', partnership: 'Partenaire de RétroBus Essonne', actions: 'Projet de préservation du Citaro à travers sa filiale Cars Soeur.', logo: '/assets/partners/page/logo_nedroma_color_small-n-294w.png', url: 'https://www.nedroma.fr/' },
+      { name: 'Cars Soeur', domain: 'Mobilité et transport de voyageurs', partnership: 'Partenaire de RétroBus Essonne', actions: 'Assistance et mise à disposition technique.', logo: '/assets/partners/page/cars soeur logo.png', url: 'https://www.cars-soeur.com/' },
     ],
   },
   {
     title: 'Entreprises et mécènes',
     accent: '#d30c4c',
     partners: [
-      { name: 'BNP Paribas', domain: 'Banque et services financiers', partnership: 'Partenaire de RétroBus Essonne', actions: 'Finances et compte bancaire.', logo: '/supporters/page partenaire/bnp_partenaire.png', url: 'https://mabanque.bnpparibas/' },
+      { name: 'BNP Paribas', domain: 'Banque et services financiers', partnership: 'Partenaire de RétroBus Essonne', actions: 'Finances et compte bancaire.', logo: '/assets/partners/page/bnp_partenaire.png', url: 'https://mabanque.bnpparibas/' },
     ],
   },
   {
     title: 'Partenaires techniques',
     accent: '#f59e0b',
     partners: [
-      { name: 'Contrôle Plus', domain: 'Contrôle technique de véhicules', partnership: 'Partenaire technique', actions: 'Contrôles techniques.', logo: '/supporters/page partenaire/controleplus_partenaire.png', url: 'https://controleplus.fr/' },
+      { name: 'Contrôle Plus', domain: 'Contrôle technique de véhicules', partnership: 'Partenaire technique', actions: 'Contrôles techniques.', logo: '/assets/partners/page/controleplus_partenaire.png', url: 'https://controleplus.fr/' },
     ],
   },
 ];

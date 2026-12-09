@@ -15,6 +15,7 @@ import {
   VStack,
 } from "@chakra-ui/react";
 import { Link } from "react-router-dom";
+import { FiArrowRight } from "react-icons/fi";
 import { API_BASE } from '../lib/api';
 import { ENABLE_TEMPORARY_ANNIVERSARY_920 } from "../lib/featureFlags";
 
@@ -235,48 +236,40 @@ export default function Vehicles() {
                 )}
               </Box>
 
-              <Box flex={1} display="flex" flexDirection="column" justifyContent="center" position="relative" zIndex={1}>
-                {vehicle.marque && (
-                  <Text fontSize="xs" color="whiteAlpha.800" mb={1} fontWeight="500">
-                    {vehicle.marque}
-                    {vehicle.type && ` • ${vehicle.type}`}
-                  </Text>
-                )}
-
-                <Heading as="h2" size="md" mb={1}>
-                  {vehicle.modele}
+              <Box flex={1} display="flex" flexDirection="column" justifyContent="center" position="relative" zIndex={1} gap={3}>
+                <Heading as="h2" size="lg" lineHeight="1.1">
+                  {vehicle.marque && !vehicle.modele?.toLowerCase().includes(vehicle.marque.toLowerCase())
+                    ? `${vehicle.marque} ${vehicle.modele}`
+                    : vehicle.modele}
                 </Heading>
 
-                <Flex wrap="wrap" columnGap={5} rowGap={1} align="center" mb={2}>
-                  <Text color="whiteAlpha.900" fontSize="sm">
-                    <strong>Parc :</strong> {vehicle.parc}
-                  </Text>
-                  <Text color="whiteAlpha.900" fontSize="sm">
-                    <strong>État :</strong> {vehicle.etat}
-                  </Text>
-                  {vehicle.miseEnCirculation && (
-                    <Text color="whiteAlpha.900" fontSize="sm">
-                      <strong>Mise en circulation :</strong> {new Date(vehicle.miseEnCirculation).getFullYear()}
-                    </Text>
-                  )}
+                <Flex wrap="wrap" gap={2}>
+                  {[
+                    ["Parc", vehicle.parc],
+                    ["État", vehicle.etat],
+                    vehicle.miseEnCirculation && ["Mise en circulation", new Date(vehicle.miseEnCirculation).getFullYear()],
+                  ].filter(Boolean).map(([label, value]) => (
+                    <Flex key={label} align="center" gap={1} bg="whiteAlpha.200" borderRadius="full" px={3} py={1} fontSize="sm">
+                      <Text as="span" color="whiteAlpha.700">{label}</Text>
+                      <Text as="span" fontWeight="700">{value}</Text>
+                    </Flex>
+                  ))}
+                </Flex>
+
+                <Flex wrap="wrap" align="center" justify="space-between" gap={3} mt={1}>
                   {vehicle.immat ? (
-                    <Box transform="scale(0.8)" transformOrigin="left center" mr="-12px">
+                    <Box transform="scale(0.8)" transformOrigin="left center">
                       <LicensePlatePreview value={vehicle.immat} />
                     </Box>
                   ) : (
-                    <Text color="whiteAlpha.900" fontSize="sm">
-                      <strong>Immatriculation :</strong> Non renseignée
-                    </Text>
+                    <Text color="whiteAlpha.800" fontSize="sm">Immatriculation non renseignée</Text>
                   )}
-                </Flex>
-
-                <Box>
                   <Link to={`/vehicles/${vehicle.parc}`}>
-                    <Button bg="white" color="#7d0530" _hover={{ bg: "whiteAlpha.900" }} size="sm">
+                    <Button bg="white" color="#7d0530" _hover={{ bg: "whiteAlpha.900" }} size="sm" rightIcon={<FiArrowRight />}>
                       Voir les détails
                     </Button>
                   </Link>
-                </Box>
+                </Flex>
 
                 {vehicle.synced_from === 'intranet' && (
                   <Text fontSize="xs" color="green.200" mt={2}>

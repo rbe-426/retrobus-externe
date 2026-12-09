@@ -545,7 +545,15 @@ export default function VehicleDetails({ force920Anniversary = false }) {
                 {vehicle.subtitle}
               </Text>
             )}
-            {vehicle.immat && (
+            {vehicle.immat && vehicle.immat.replace(/\s+/g, '-').toUpperCase() === 'FG-920-RE' && (
+              <ChakraImage
+                src="/assets/branding/920_icone.png"
+                alt="Icône 920"
+                maxH={{ base: "110px", md: "160px" }}
+                h="auto"
+              />
+            )}
+            {vehicle.immat && vehicle.immat.replace(/\s+/g, '-').toUpperCase() !== 'FG-920-RE' && (
               <ChakraImage
                 src={`${API_BASE_URL}/public/plaque/${vehicle.immat.replace(/\s+/g, '-')}`}
                 alt={vehicle.immat}

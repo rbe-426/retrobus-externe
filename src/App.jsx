@@ -37,9 +37,34 @@ import Actualites from "./pages/Actualites.jsx";
 import ActualiteArticle from "./pages/ActualiteArticle.jsx";
 import RetroBusStatus from "./pages/RetroBusStatus.jsx";
 import Partners from "./pages/Partners.jsx";
+import Maintenance from "./pages/Maintenance.jsx";
 
 // Event Mode
 import { useEventMode } from "./utils/eventModeConfig.js";
+
+const API_BASE_URL = import.meta.env.VITE_API_URL || "https://attractive-kindness-rbe-serveurs.up.railway.app";
+
+// Vérifie le mode maintenance (géré depuis Interne) et remplace tout le site si actif
+function MaintenanceGate({ children }) {
+  const [maintenance, setMaintenance] = React.useState({ loading: true, enabled: false, message: null });
+
+  React.useEffect(() => {
+    let cancelled = false;
+    fetch(`${API_BASE_URL}/public/site-maintenance`)
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data) => {
+        if (!cancelled) setMaintenance({ loading: false, enabled: Boolean(data?.enabled), message: data?.message || null });
+      })
+      .catch(() => {
+        if (!cancelled) setMaintenance({ loading: false, enabled: false, message: null });
+      });
+    return () => { cancelled = true; };
+  }, []);
+
+  if (maintenance.loading) return null;
+  if (maintenance.enabled) return <Maintenance message={maintenance.message} />;
+  return children;
+}
 
 function ScrollToTop() {
   const location = useLocation();
@@ -98,6 +123,7 @@ export default function App() {
     <ChakraProvider theme={theme}>
       <Router>
         <ScrollToTop />
+        <MaintenanceGate>
         <TrafficTracker />
         <Layout>
           <Routes>
@@ -139,6 +165,7 @@ export default function App() {
             <Route path="*" element={<Navigate to="/" replace />} />
           </Routes>
         </Layout>
+        </MaintenanceGate>
       </Router>
     </ChakraProvider>
   );

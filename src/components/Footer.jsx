@@ -122,7 +122,7 @@ export default function Footer() {
                 → Mentions légales
               </CLink>
               <CLink 
-                href="/politique-confidentialite.html"
+                href="/rgpd"
                 color="whiteAlpha.800"
                 _hover={{ color: "#ff8ab0", pl: 2, transition: "all 0.2s" }}
                 transition="all 0.2s"

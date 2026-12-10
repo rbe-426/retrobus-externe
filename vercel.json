@@ -17,9 +17,6 @@
     }
   ],
   "rewrites": [
-    { "source": "/politique-confidentialite.html", "destination": "/politique-confidentialite.html" },
-    { "source": "/rgpd", "destination": "/politique-confidentialite.html" },
-    { "source": "/rgpd.pdf", "destination": "/politique-confidentialite.html" },
     { "source": "/changelog/:path*", "destination": "https://attractive-kindness-rbe-serveurs.up.railway.app/api/changelog/:path*" },
     { "source": "/(.*)", "destination": "/index.html" }
   ]

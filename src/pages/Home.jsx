@@ -384,14 +384,18 @@ export default function Home() {
                       </Text>
                     </VStack>
 
-                    <Stack direction={{ lg: "column", xl: "row" }} spacing={6} align="flex-start">
-                      <Box w={{ lg: "100%", xl: "45%" }} flexShrink={0}>
+                    <Stack direction={{ lg: "column", xl: "row" }} spacing={6} align="stretch">
+                      <Box w={{ lg: "100%", xl: "45%" }} flexShrink={0} position="relative">
                         <Image
                           src={vehicles[0].src}
                           alt={`${vehicles[0].marque} ${vehicles[0].modele}`}
                           htmlWidth={960}
                           htmlHeight={640}
                           w="100%"
+                          h={{ base: "auto", xl: "100%" }}
+                          position={{ base: "static", xl: "absolute" }}
+                          inset={{ xl: 0 }}
+                          objectFit="cover"
                           borderRadius="xl"
                           boxShadow="lg"
                           loading="lazy"

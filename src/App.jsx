@@ -102,7 +102,6 @@ function Layout({ children }) {
       />
       <main 
         className="site-main"
-        style={isEventModeActive ? { paddingTop: '150px' } : undefined}
       >
         {children}
       </main>

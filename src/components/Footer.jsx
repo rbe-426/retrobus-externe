@@ -26,7 +26,8 @@ export default function Footer() {
                 htmlWidth={1174}
                 htmlHeight={166}
                 maxH="200px"
-                maxW="300px"
+                w="300px"
+                maxW="100%"
                 mt={-4}
                 mb={3}
                 loading="lazy"

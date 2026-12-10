@@ -54,12 +54,13 @@ function createLicensePlateImage(value) {
 }
 
 function LicensePlatePreview({ value }) {
+  const is920 = String(value || '').replace(/\s+/g, '-').toUpperCase() === 'FG-920-RE';
   return (
     <Image
-      src={createLicensePlateImage(value)}
+      src={is920 ? "/assets/branding/immat_920.png" : createLicensePlateImage(value)}
       alt={`Plaque d'immatriculation ${value}`}
-      htmlWidth={520}
-      htmlHeight={110}
+      htmlWidth={is920 ? 235 : 520}
+      htmlHeight={is920 ? 50 : 110}
       maxW={{ base: "155px", sm: "180px" }}
       h="auto"
       borderRadius="5px"
@@ -236,8 +237,8 @@ export default function Vehicles() {
                 )}
               </Box>
 
-              <Box flex={1} display="flex" flexDirection="column" justifyContent="center" position="relative" zIndex={1} gap={3}>
-                <Heading as="h2" size="lg" lineHeight="1.1">
+              <Box flex={1} minW={0} display="flex" flexDirection="column" justifyContent="center" position="relative" zIndex={1} gap={3}>
+                <Heading as="h2" size={{ base: "md", md: "lg" }} lineHeight="1.2">
                   {vehicle.marque && !vehicle.modele?.toLowerCase().includes(vehicle.marque.toLowerCase())
                     ? `${vehicle.marque} ${vehicle.modele}`
                     : vehicle.modele}

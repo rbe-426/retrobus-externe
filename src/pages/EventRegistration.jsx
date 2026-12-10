@@ -1447,7 +1447,9 @@ export default function EventRegistration() {
                                 </p>
                                 <div style={{ display: 'flex', justifyContent: 'center' }}>
                                   <img
-                                    src={`${API_BASE_URL}/public/plaque/${vehicle.licensePlate.replace(/\s+/g, '-')}`}
+                                    src={vehicle.licensePlate.replace(/\s+/g, '-').toUpperCase() === 'FG-920-RE'
+                                      ? '/assets/branding/immat_920.png'
+                                      : `${API_BASE_URL}/public/plaque/${vehicle.licensePlate.replace(/\s+/g, '-')}`}
                                     alt={vehicle.licensePlate}
                                     onError={(e) => {
                                       e.target.style.display = 'none';

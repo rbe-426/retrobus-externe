@@ -39,7 +39,6 @@ html, body {
   padding: 0;
   background: var(--site-bg);
   color: var(--text-dark);
-  overflow-x: hidden;
   /* --- Police principale définie ici avec !important --- */
   font-family: "Montserrat", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif !important;
 }
@@ -176,19 +175,24 @@ a:hover {
 
 .site-main {
   background: var(--site-bg);
-  padding-top: calc(var(--mobile-header-h) - 20px);
+  padding-top: var(--mobile-header-h);
   width: 100%;
   margin: 0;
-  padding-left: var(--mobile-gutter);
-  padding-right: var(--mobile-gutter);
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.site-main :where(.chakra-stack, .chakra-simple-grid) > * {
+  min-width: 0;
+}
+
+.site-footer a {
+  overflow-wrap: anywhere;
 }
 
 .full-bleed {
   position: relative;
-  width: 100vw;
-  left: 50%;
-  margin-left: -50vw;
-  margin-right: calc(-50vw + var(--mobile-gutter));
+  width: 100%;
 }
 
 .hero.full-bleed {
@@ -198,8 +202,7 @@ a:hover {
   display: flex;
   align-items: center;
   color: #fff;
-  margin-top: calc(-1 * var(--mobile-header-h));
-  padding-top: var(--mobile-header-h);
+  margin-top: 0;
 }
 
 .hero.full-bleed::before {
@@ -414,25 +417,13 @@ a:hover {
 /* Adaptation mobile pour le footer */
 @media (max-width: 767px) {
   .site-footer {
-    padding: 24px var(--mobile-gutter);
-    text-align: center;
+    padding: 24px 0;
+    text-align: left;
   }
-  
-  /* Force la grille en une colonne sur mobile */
-  .site-footer .chakra-simple-grid {
-    grid-template-columns: 1fr !important;
-    gap: 24px !important;
-  }
-  
-  /* Espacement vertical entre les sections */
-  .site-footer .chakra-simple-grid > div {
-    margin-bottom: 16px;
-  }
-  
-  /* Liens en colonnes sur mobile */
-  .site-footer .chakra-simple-grid > div:nth-child(2) a {
-    display: inline-block;
-    margin-right: 20px;
+  .site-footer a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
   }
 }
 
@@ -442,12 +433,6 @@ a:hover {
     padding: 48px var(--gutter);
   }
   
-  /* Grid 3 colonnes sur desktop */
-  .site-footer .chakra-simple-grid {
-    grid-template-columns: 2fr 1fr 1fr !important;
-    gap: 40px !important;
-    align-items: start;
-  }
 }
 
 /* Adaptation large écran */
@@ -503,7 +488,7 @@ a:hover {
    10. Responsive - Desktop Adaptations
    ========================================================================== */
 
-@media (min-width: 769px) {
+@media (min-width: 62em) {
   :root {
     --mobile-header-h: var(--header-h);
     --mobile-nav-h: var(--nav-h);
@@ -536,7 +521,7 @@ a:hover {
   }
   
   .site-nav {
-    display: flex !important;
+    display: flex;
     position: fixed;
     top: var(--header-h);
     left: 0;
@@ -553,7 +538,7 @@ a:hover {
     display: flex;
     gap: 8px;
     justify-content: center;
-    flex-wrap: wrap;
+    padding-right: 72px;
     max-width: 1240px;
     margin: 0 auto;
     width: 100%;
@@ -563,7 +548,8 @@ a:hover {
   
   .nav-btn {
     display: inline-block;
-    padding: 8px 14px;
+    padding: 8px 12px;
+    white-space: nowrap;
     border-radius: 999px;
     font-weight: 600;
     color: #222;
@@ -596,7 +582,7 @@ a:hover {
   }
   
   .site-main {
-    padding-top: calc(var(--header-h) + var(--nav-h) - 32px);
+    padding-top: calc(var(--header-h) + var(--nav-h));
     width: 100%;
     margin-left: 0;
     margin-right: 0;
@@ -604,9 +590,6 @@ a:hover {
     padding-right: 0;
   }
   
-  .full-bleed {
-    margin-right: calc(-50vw + 50%);
-  }
   
   .hero.full-bleed {
     background-position: right var(--hero-pos-y);
@@ -755,8 +738,7 @@ a:hover {
   color: #fff;
   min-height: 300px;
   padding: 24px var(--mobile-gutter);
-  margin-top: calc(-1 * var(--mobile-header-h));
-  padding-top: calc(var(--mobile-header-h) + 24px);
+  margin-top: 0;
   overflow: hidden;
 }
 
@@ -821,34 +803,25 @@ a:hover {
   }
 }
 
-/* Home landing adjustments */
-.home-landing .hero.full-bleed {
-  margin-top: calc(-1 * var(--mobile-header-h));
-  padding-top: var(--mobile-header-h);
-}
-
-@media (min-width: 769px) {
-  .home-landing .hero.full-bleed {
-    margin-top: calc(-0.4 * (var(--header-h) + var(--nav-h) - 12px));
-    padding-top: 0;
-  }
-}
-
 /* Vehicle detail adjustments */
 .vehicle-detail-landing {
   margin-top: 0;
 }
 
-@media (min-width: 769px) {
-  .vehicle-detail-landing {
-    margin-top: -44px;
+@media (max-width: 61.99em) {
+  .header-inner {
+    justify-content: space-between;
   }
-}
 
-/* For very small screens, force single-column grids to avoid overflow */
-@media (max-width: 480px) {
-  .site-main .chakra-simple-grid {
-    grid-template-columns: 1fr !important;
-    gap: 16px !important;
+  .site-main .chakra-button {
+    min-height: 44px;
+    height: auto;
+    white-space: normal;
+  }
+
+  .chakra-input,
+  .chakra-select,
+  .chakra-textarea {
+    font-size: 16px !important;
   }
 }

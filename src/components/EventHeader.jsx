@@ -10,7 +10,7 @@ import { Link as RouterLink } from "react-router-dom";
 import { useState, useEffect } from "react";
 import {
   Box, Button, HStack, VStack, Text, Heading, Badge,
-  Container, Flex, useColorModeValue, IconButton
+  Container, Flex, useColorModeValue, IconButton, Image
 } from "@chakra-ui/react";
 import { HamburgerIcon } from "@chakra-ui/icons";
 import logoDefault from "../assets/branding/rbe_logo.svg";
@@ -83,8 +83,6 @@ export default function EventHeader({ onNewsletterClick, navDisclosure }) {
             left: 0,
             right: 0,
             zIndex: 1000,
-            minHeight: '110px',
-            height: 'auto'
           }}
         >
           {/* Background avec header_jep */}
@@ -105,10 +103,12 @@ export default function EventHeader({ onNewsletterClick, navDisclosure }) {
           
           {/* Content: Menu mobile uniquement */}
           <div className="header-inner" style={{ position: 'relative', zIndex: 10 }}>
-            <div style={{ flex: 1 }}></div>
+            <Box as={RouterLink} to="/" display={{ base: "block", lg: "none" }} aria-label="RétroBus Essonne - Accueil">
+              <Image src="/assets/branding/RBE RACCOURCI BLANC.png" alt="RétroBus Essonne" h="44px" w="auto" maxW="180px" objectFit="contain" />
+            </Box>
             
             {/* Mobile menu trigger */}
-            <Box display={{ base: "block", md: "none" }}>
+            <Box display={{ base: "block", lg: "none" }}>
               <IconButton
                 icon={<HamburgerIcon />}
                 onClick={navDisclosure.onOpen}
@@ -116,6 +116,8 @@ export default function EventHeader({ onNewsletterClick, navDisclosure }) {
                 bg="whiteAlpha.900"
                 color={mainColor}
                 size="md"
+                minW="44px"
+                h="44px"
                 borderRadius="full"
                 boxShadow="sm"
                 _hover={{ bg: mainColor, color: "white" }}

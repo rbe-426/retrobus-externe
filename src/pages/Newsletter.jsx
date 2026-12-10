@@ -73,9 +73,9 @@ export default function Newsletter() {
 
   return (
     <Box p={6}>
-      <HStack justify="space-between" mb={6}>
+      <HStack justify="space-between" mb={6} wrap="wrap" gap={3}>
         <Heading size="lg">Gestion Newsletter</Heading>
-        <HStack>
+        <HStack wrap="wrap">
           <Button
             leftIcon={<FiRefreshCw />}
             size="sm"

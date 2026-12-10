@@ -106,11 +106,8 @@ function Anniversary920VehiclePage() {
   return (
     <Box
       position="relative"
-      width="100vw"
+      width="100%"
       minHeight="calc(100vh - var(--header-h) - var(--nav-h))"
-      mt={{ base: "calc(-1 * var(--mobile-header-h))", md: "calc(-1 * (var(--header-h) + var(--nav-h) - 32px))" }}
-      marginLeft="calc(-50vw + 50%)"
-      marginRight="calc(-50vw + 50%)"
       bg="radial-gradient(circle at 18% 12%, rgba(159,6,58,0.72) 0%, transparent 32%), linear-gradient(135deg, #5b0326 0%, #7d0530 48%, #0f172a 100%)"
       overflow="hidden"
     >
@@ -439,10 +436,8 @@ export default function VehicleDetails({ force920Anniversary = false }) {
     return (
       <Box
         position="relative"
-        width="100vw"
+        width="100%"
         height="calc(100vh - var(--header-h) - var(--nav-h))"
-        marginLeft="calc(-50vw + 50%)"
-        marginRight="calc(-50vw + 50%)"
         backgroundImage={`url("${DEFAULT_VEHICLE_BG}")`}
         backgroundSize="cover"
         backgroundPosition="center"
@@ -505,10 +500,8 @@ export default function VehicleDetails({ force920Anniversary = false }) {
     <Box
       className="vehicle-detail-landing"
       position="relative"
-      width="100vw"
+      width="100%"
       minHeight="calc(100vh - var(--header-h) - var(--nav-h))"
-      marginLeft="calc(-50vw + 50%)"
-      marginRight="calc(-50vw + 50%)"
       bg="radial-gradient(circle at 18% 12%, rgba(159,6,58,0.72) 0%, transparent 32%), linear-gradient(135deg, #5b0326 0%, #7d0530 48%, #0f172a 100%)"
       overflow="hidden"
     >

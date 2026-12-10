@@ -95,7 +95,7 @@ export default function EventHome() {
 
       <Box
         bg={bgColor}
-        pt={{ base: "130px", md: "17px" }}
+        pt={{ base: 4, md: "17px" }}
         style={{
           "--page-mark": `url(${pageBg})`,
           "--mark-size": "700px",
@@ -104,9 +104,8 @@ export default function EventHome() {
       >
         {/* HERO SECTION - PLEINE LARGEUR */}
         <Box 
-          w="calc(100% + (2 * var(--mobile-gutter)))"
+          w="100%"
           position="relative"
-          ml="calc(-1 * var(--mobile-gutter))"
           bg="#d30c4c"
           py={{ base: 0, lg: 10 }}
           pb={{ base: 15, lg: 30 }}
@@ -118,18 +117,20 @@ export default function EventHome() {
           >
             <Grid
               templateColumns={{
-                base: '1fr',
-                lg: 'minmax(0px, 2.5fr) minmax(300px, 2fr) minmax(300px, 2fr) minmax(320px, 1.5fr) minmax(320px, 0.9fr)'
+                base: 'minmax(0, 1fr)',
+                md: 'repeat(2, minmax(0, 1fr))',
+                xl: 'repeat(4, minmax(0, 1fr))'
               }}
               columnGap={{ base: 0, lg: 6, xl: 8 }}
               rowGap={{ base: 6, lg: 6 }}
               alignItems="start"
+              sx={{ '& > *': { minWidth: 0 } }}
             >
               {/* Colonne 1 : Titre principal */}
              <VStack 
                 spacing={4} 
                 align="flex-start"
-                ml={{ base: 0, lg: '10px', xl: '-300px' }}
+                gridColumn="1 / -1"
                 maxW="800px"
               >
                 <HStack spacing={3} flexWrap="wrap">
@@ -166,7 +167,7 @@ export default function EventHome() {
                   fontSize={{ base: "xs", md: "4xl" }}
                   color="white"
                   fontWeight="semibold"
-                  pt={20}
+                  pt={{ base: 4, md: 20 }}
                   mb={-5}
                 >
                   Les partenaires
@@ -189,7 +190,6 @@ export default function EventHome() {
                 w="full"
                 maxW="340px"
                 minH="180px"
-                ml={{ base: 0, lg: 32 }}
               >
                 <CardBody>
                   <VStack spacing={3} align="flex-start">
@@ -220,7 +220,6 @@ export default function EventHome() {
                 w="full"
                 maxW="340px"
                 minH="180px"
-                ml={{ base: 0, lg: 32 }}
               >
                 <CardBody>
                   <VStack spacing={3} align="flex-start">
@@ -253,7 +252,6 @@ export default function EventHome() {
                   w="full" 
                   maxW="340px"
                   minH="180px"
-                  ml={{ base: 0, lg: 32 }}
                 >
                   <CardBody>
                     <VStack spacing={3}>
@@ -275,7 +273,6 @@ export default function EventHome() {
                 w="full"
                 maxW="340px"
                 minH="180px"
-                ml={{ base: 0, lg: 32 }}
               >
                 <CardBody>
                   <VStack spacing={2}>
@@ -317,13 +314,12 @@ export default function EventHome() {
                 </CardBody>
               </Card>
 
-              {/* Carrousel des logos partenaires - S'étend sur les colonnes 2-5 */}
+              {/* Carrousel des logos partenaires */}
               <Box 
-                gridColumn={{ base: "1", lg: "2 / 6" }}
+                gridColumn="1 / -1"
                 position="relative"
                 w="full"
-                mt={{ base: 4, lg: -28 }}
-                ml={{ base: 0, lg: 20 }}
+                mt={4}
               >
                 {/* Bouton gauche */}
                 <Button
@@ -346,6 +342,7 @@ export default function EventHome() {
                   boxShadow="lg"
                   _hover={{ bg: 'gray.100' }}
                   size="sm"
+                  aria-label="Partenaires précédents"
                 >
                   <Icon as={FiChevronLeft} boxSize={5} />
                 </Button>
@@ -435,6 +432,7 @@ export default function EventHome() {
                   boxShadow="lg"
                   _hover={{ bg: 'gray.100' }}
                   size="sm"
+                  aria-label="Partenaires suivants"
                 >
                   <Icon as={FiChevronRight} boxSize={5} />
                 </Button>
@@ -442,9 +440,6 @@ export default function EventHome() {
             </Grid>
           </Container>
         </Box>
-
-        <Container maxW="container.xl" py={8} mt={{ base: 0, lg: -66 }}>
-        </Container>
 
         {/* Intégration du contenu normal de Home */}
         <Box mt={16}>

@@ -44,7 +44,6 @@ const vehicles = [
 const ANNIVERSARY_920_LAYOUT = Object.freeze({
   desktopCardMinHeight: "590px",
   desktopImageMinHeight: "360px",
-  desktopWidth: "calc(100% + 480px)",
 });
 
 const ENABLE_ANNIVERSARY_920 = ENABLE_TEMPORARY_ANNIVERSARY_920;
@@ -340,19 +339,12 @@ export default function Home() {
 
         {/* Version mobile */}
         <Show below="lg">
-          <Box
-            as="section"
-            position="relative"
-            width="100vw"
-            left="50%"
-            ml="-50vw"
-            minH="clamp(240px, 52vw, 500px)"
-            backgroundImage={`url(${HOME_HERO_IMAGE})`}
-            backgroundPosition="68% center"
-            backgroundSize="cover"
-            aria-label="Slogan RétroBus Essonne"
-          >
-          </Box>
+          <Image
+            src={HOME_HERO_IMAGE}
+            w="100%"
+            h="auto"
+            alt="Parce que collectionner devient un sixième sens !"
+          />
         </Show>
 
         <Box bg="white" py={{ base: 10, md: 14 }} borderBottomWidth="1px" borderColor="gray.200">
@@ -376,15 +368,15 @@ export default function Home() {
         <Box bg="var(--site-bg)" py={16}>
           <Container maxW="7xl">
             
-            {/* Version Desktop - Design original avec débordements */}
+            {/* Collection et communauté sur grand écran */}
             <Hide below="lg">
-              <SimpleGrid columns={{ base: 1, md: 2 }} spacing={12} align="start">
+              <SimpleGrid templateColumns="minmax(0, 2fr) minmax(0, 1fr)" spacing={8} align="start">
                 {ENABLE_ANNIVERSARY_920 ? (
-                  <Box ml={-48} w={ANNIVERSARY_920_LAYOUT.desktopWidth}>
+                  <Box minW={0}>
                     <Anniversary920Card />
                   </Box>
                 ) : (
-                  <VStack spacing={6} align="stretch" ml={-48} w="calc(100% + 96px)">
+                  <VStack spacing={6} align="stretch" minW={0}>
                     <VStack spacing={2} align="start">
                       <Heading as="h2" size="lg">Notre collection</Heading>
                       <Text color="gray.600" fontSize="sm">
@@ -392,8 +384,8 @@ export default function Home() {
                       </Text>
                     </VStack>
 
-                    <HStack spacing={8} align="flex-start">
-                      <Box w="100%" flexShrink={0}>
+                    <Stack direction={{ lg: "column", xl: "row" }} spacing={6} align="flex-start">
+                      <Box w={{ lg: "100%", xl: "45%" }} flexShrink={0}>
                         <Image
                           src={vehicles[0].src}
                           alt={`${vehicles[0].marque} ${vehicles[0].modele}`}
@@ -446,12 +438,12 @@ export default function Home() {
                           Explorer notre parc complet
                         </Button>
                       </VStack>
-                    </HStack>
+                    </Stack>
                   </VStack>
                 )}
 
                 {/* RIGHT: DISCORD WIDGET */}
-                <VStack spacing={4} align="flex-end" justify="flex-start" w="135%">
+                <VStack spacing={4} align="stretch" justify="flex-start" w="100%">
                   <VStack spacing={2} textAlign="center" align="center" maxW="400px" ml="auto" pr={4}>
                     <Heading as="h3" size="md" color="var(--rbe-red)">Rejoignez notre Serveur Discord</Heading>
                     <Text color="gray.600" fontSize="sm">

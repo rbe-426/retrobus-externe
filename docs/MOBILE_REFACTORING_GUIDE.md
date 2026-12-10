@@ -1,123 +1,65 @@
-# 📱 Guide de Refactorisation Mobile - Site Externe RBE
+# Adaptation mobile du site public et de l'intranet
 
-## ✅ Stratégie Adoptée : Show/Hide
+## Principes
 
-### Principe
-**Ne PAS modifier le design desktop** - Garder intact le code original avec ses marges négatives et débordements.  
-**Créer des versions mobiles séparées** avec `<Show below="md">` et `<Hide below="md">`.
+- Préférer les propriétés responsive Chakra à la duplication de pages.
+- Conserver les choix visuels desktop, mais pas les largeurs qui débordent.
+- Utiliser `w="100%"` et `minW={0}` dans les grilles et les flex.
+  `100vw` inclut la barre de défilement et peut élargir le document.
+- Ne pas masquer les débordements du document avec `overflow-x: hidden`.
+  Corriger leur source ; les tableaux et listes d'onglets défilent localement.
+- Ne pas forcer tous les boutons en pleine largeur, tous les HStack en colonne
+  ou tous les tableaux en cartes. Adapter chaque groupe d'actions explicitement.
+- Ne pas masquer les en-têtes de tableaux : ils donnent le sens des colonnes.
+- Conserver les dimensions des images données par les composants.
+- Les champs de saisie mobiles restent à 16px pour éviter le zoom automatique iOS.
 
-### Exemple de Pattern Utilisé
+## Site public
 
-```jsx
-{/* Version Desktop - Design original INTACT */}
-<Hide below="md">
-  <VStack ml={-48} w="calc(100% + 96px)">
-    {/* Code desktop original avec débordements */}
-  </VStack>
-</Hide>
+La navigation utilise le breakpoint Chakra `lg` (62em / 992px), également
+utilisé dans [styles.css](../src/styles.css). En dessous, un menu en tiroir
+remplace les liens horizontaux. Les en-têtes normal et événement utilisent
+les mêmes dimensions : 64px sur mobile, 110px + 56px de navigation sur desktop.
+Le contenu réserve cet espace, sans correction négative page par page.
 
-{/* Version Mobile - Alternative simplifiée */}
-<Show below="md">
-  <VStack spacing={6}>
-    {/* Version mobile sans débordements */}
-  </VStack>
-</Show>
-```
+Les cartes véhicules sont verticales sur téléphone et horizontales à partir
+de `md`. La fiche conserve ses photos, miniatures et caractéristiques.
+Les visuels avec du texte (accueil, maintenance) sont affichés sans recadrage
+sur mobile. La page de maintenance reste sans texte superposé.
 
----
+Le footer gère sa grille dans ses propriétés Chakra, sans deuxième définition
+CSS qui remplace son nombre de colonnes.
 
-## ✅ Modifications Appliquées
+## Intranet URBEX
 
-### 1. **Page Home.jsx - Approche Dual Layout**
+Le thème intranet conserve ses breakpoints propres : `md` à 768px, `tablet`
+à 1024px, `lg` à 1368px et `xl` à 1440px. Ne pas supposer qu'ils sont identiques
+à ceux du site public.
 
-#### Hero Section
-- ✅ **Desktop** : Design original avec classes CSS `.full-bleed .hero`
-- ✅ **Mobile** : Version séparée avec layout centré, boutons full-width
-- Breakpoint de switch : `md` (768px)
+- La navigation et les barres latérales passent en tiroir sous `lg`.
+- Le menu d'une rubrique reste dans le flux, sans bouton flottant au-dessus
+  du contenu ou de la navigation générale.
+- `--urbex-header-height` définit l'espace occupé par l'en-tête ; les layouts
+  collants et les zones de défilement utilisent cette même variable.
+- Les tableaux conservent leur sémantique et défilent dans leur conteneur.
+- Les styles communs mobiles ne remplacent plus les tailles et espacements
+  de tous les composants via `!important`.
+- Les fenêtres modales gardent leur disposition Chakra et un corps défilable,
+  sans forcer toutes les boîtes de dialogue en plein écran.
 
-#### Collection & Discord Section
-- ✅ **Desktop** : `ml={-48}` et `w="calc(100% + 96px)"` conservés
-- ✅ **Desktop** : Discord widget `w="135%"` conservé
-- ✅ **Mobile** : Layout vertical sans débordements, widget 100% width
-- Breakpoint : `lg` (992px) pour cette section
+## Vérification
 
-#### Autres Sections
-- ✅ Toutes restaurées au design desktop original
-- ✅ Responsive props Chakra supprimées
-- ✅ `py={16}`, `size="xl"`, `p={8}` fixes conservés
+Tester à 320, 375, 768 et 992px, puis à 1280px pour le site public et
+1368/1440px pour l'intranet :
 
----
+1. Vérifier `document.documentElement.scrollWidth <= clientWidth`.
+2. Ouvrir et fermer les tiroirs ; vérifier la sélection et le retour du focus.
+3. Charger une fiche réelle ou une fixture représentative (pas seulement le spinner).
+4. Vérifier les tableaux longs, les formulaires, les onglets et les modales.
+5. Tester la maintenance et le mode événement, sans changer la configuration de production.
+6. Vérifier aussi sur un téléphone réel, notamment avec le clavier ouvert.
 
-## 🎯 Breakpoints Chakra UI
-
-```javascript
-{
-  base: "0px",      // Mobile (0-767px)
-  md: "768px",      // Desktop (768px+)
-  lg: "992px",      // Large desktop
-}
-```
-
-**Règle** : Utiliser `<Hide below="md">` pour desktop, `<Show below="md">` pour mobile.
-
----
-
-## 📋 Checklist pour Autres Pages
-
-### Pattern à Appliquer
-
-```jsx
-import { Show, Hide } from "@chakra-ui/react";
-
-{/* Desktop - Code original */}
-<Hide below="md">
-  {/* Garder EXACTEMENT le code original */}
-</Hide>
-
-{/* Mobile - Version adaptée */}
-<Show below="md">
-  {/* Layout mobile simplifié */}
-</Show>
-```
-
-### ❌ NE PAS FAIRE
-- ❌ Ajouter des props responsive `{{ base: "x", md: "y" }}`
-- ❌ Modifier le design desktop existant
-- ❌ Supprimer les marges négatives desktop
-- ❌ Toucher aux largeurs en pourcentage > 100%
-
-### ✅ FAIRE
-- ✅ Dupliquer le bloc avec Show/Hide
-- ✅ Garder le code desktop intact
-- ✅ Créer une version mobile indépendante
-- ✅ Tester sur vraie device mobile
-
----
-
-## 🚀 Prochaines Pages
-
-### Priorité Haute
-1. **Vehicles.jsx** 
-   - Desktop : Grid existante
-   - Mobile : Cards verticales
-
-2. **Events.jsx**
-   - Desktop : Layout existant
-   - Mobile : Liste simplifiée
-
-3. **Contact.jsx**
-   - Desktop : Formulaire existant
-   - Mobile : Champs full-width
-
----
-
-## 🛠️ Commandes
-
-```bash
-# Build
-cd externe
-npm run build
-
-# Dev
-npm run dev
-```
+Depuis chaque projet : `npm run build`.
+Pour les écrans URBEX protégés, une session autorisée reste nécessaire à la
+validation de bout en bout ; une prévisualisation isolée des layouts ne remplace
+pas les tests des opérations métier.

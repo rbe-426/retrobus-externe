@@ -1,9 +1,9 @@
 ﻿import "../styles.css";
-import { useLocation } from "react-router-dom";
+import { Link as RouterLink, useLocation } from "react-router-dom";
 import { useState, useEffect } from "react";
 import {
   Box, Modal, ModalOverlay, ModalContent, ModalHeader, ModalCloseButton, ModalBody,
-  useDisclosure, VStack, Text, Heading, Button, Input, FormControl, FormLabel, HStack, IconButton
+  useDisclosure, VStack, Text, Heading, Button, Input, FormControl, FormLabel, HStack, IconButton, Image
 } from "@chakra-ui/react";
 import { HamburgerIcon } from "@chakra-ui/icons";
 import Navbar from "./Navbar.jsx";
@@ -96,8 +96,11 @@ export default function Header() {
         
         {/* Content */}
         <div className="header-inner">
+          <Box as={RouterLink} to="/" display={{ base: "block", lg: "none" }} aria-label="RétroBus Essonne - Accueil">
+            <Image src="/assets/branding/RBE RACCOURCI BLANC.png" alt="RétroBus Essonne" h="44px" w="auto" maxW="180px" objectFit="contain" />
+          </Box>
           {/* Mobile menu trigger on the right inside header */}
-          <Box display={{ base: "block", md: "none" }}>
+          <Box display={{ base: "block", lg: "none" }}>
             <IconButton
               icon={<HamburgerIcon />}
               onClick={navDisclosure.onOpen}

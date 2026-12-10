@@ -44,7 +44,7 @@ export default function Navbar({ donateIcon, newsletterIcon, onDonateClick, onNe
   } = useDisclosure();
   
   const location = useLocation();
-  const isMobile = useBreakpointValue({ base: true, md: false });
+  const isMobile = useBreakpointValue({ base: true, lg: false }, { ssr: false });
   const toast = useToast();
 
   // Newsletter state
@@ -157,14 +157,15 @@ export default function Navbar({ donateIcon, newsletterIcon, onDonateClick, onNe
 
   if (!isMobile) {
     return (
-      <nav className="site-nav" aria-label="Navigation principale" style={{ position: 'relative' }}>
+      <nav className="site-nav" aria-label="Navigation principale">
         {/* Contenu navigation centré */}
         <Box
             className="site-nav__inner"
             display="flex"
             alignItems="center"
             justifyContent="center"
-            px={4}
+            pl={4}
+            pr="72px"
             gap={8}
         >
           <HStack gap={2}>
@@ -234,7 +235,7 @@ export default function Navbar({ donateIcon, newsletterIcon, onDonateClick, onNe
           top="20px"
           right="20px"
           zIndex={1000}
-          display={{ base: "block", md: "none" }}
+          display={{ base: "block", lg: "none" }}
         >
           <IconButton
             icon={<HamburgerIcon />}
@@ -253,10 +254,10 @@ export default function Navbar({ donateIcon, newsletterIcon, onDonateClick, onNe
 
       <Drawer isOpen={isOpen} onClose={onClose} placement="right">
         <DrawerOverlay />
-        <DrawerContent id="navigation-mobile">
+        <DrawerContent id="navigation-mobile" maxW="min(90vw, 360px)">
           <DrawerCloseButton />
-          <DrawerHeader bg="var(--rbe-red)" color="white" display="flex" flexDirection="column" alignItems="flex-start" gap={1}>
-            <HStack spacing={2} alignItems="baseline">
+          <DrawerHeader bg="var(--rbe-red)" color="white" pr={14} display="flex" flexDirection="column" alignItems="flex-start" gap={1}>
+            <HStack spacing={2} alignItems="baseline" wrap="wrap">
               <Box as="span" fontWeight="bold">Association RétroBus Essonne</Box>
               {siteVersion && (
                 <Box as="span" fontSize="xs" color="whiteAlpha.900">v{siteVersion}</Box>
@@ -304,6 +305,11 @@ export default function Navbar({ donateIcon, newsletterIcon, onDonateClick, onNe
                   as="button"
                   onClick={() => { onDonateClick(); onClose(); }}
                   aria-label="Faire un don"
+                  minW="44px"
+                  minH="44px"
+                  display="flex"
+                  alignItems="center"
+                  justifyContent="center"
                 >
                   {donateIcon}
                 </Box>

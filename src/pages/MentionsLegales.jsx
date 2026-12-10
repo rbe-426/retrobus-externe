@@ -31,6 +31,16 @@ export default function MentionsLegales() {
             </Text>
           </Box>
 
+          <Box bg="gray.50" borderRadius="lg" p={4} w="full">
+            <Text fontSize="sm">
+              Pour les données personnelles du site et de l'application URBEX, consultez notre{" "}
+              <CLink href="/politique-confidentialite.html" color="var(--rbe-red)" textDecoration="underline">
+                politique de confidentialité
+              </CLink>
+              , y compris la procédure de suppression du compte.
+            </Text>
+          </Box>
+
           {/* Informations générales */}
           <Box>
             <Heading as="h2" size="md" color="var(--rbe-red)" mb={3}>

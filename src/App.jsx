@@ -46,6 +46,8 @@ const API_BASE_URL = import.meta.env.VITE_API_URL || "https://attractive-kindnes
 
 // Vérifie le mode maintenance (géré depuis Interne) et remplace tout le site si actif
 function MaintenanceGate({ children }) {
+  const { pathname } = useLocation();
+  const isLegalPage = ['/rgpd', '/rgpd.pdf', '/mentions-legales', '/statuts.pdf'].includes(pathname.replace(/\/+$/, ''));
   const [maintenance, setMaintenance] = React.useState({ loading: true, enabled: false, message: null });
 
   React.useEffect(() => {
@@ -61,6 +63,7 @@ function MaintenanceGate({ children }) {
     return () => { cancelled = true; };
   }, []);
 
+  if (isLegalPage) return children;
   if (maintenance.loading) return null;
   if (maintenance.enabled) return <Maintenance message={maintenance.message} />;
   return children;

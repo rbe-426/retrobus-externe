@@ -122,12 +122,12 @@ export default function Footer() {
                 → Mentions légales
               </CLink>
               <CLink 
-                href="/rgpd" 
+                href="/politique-confidentialite.html"
                 color="whiteAlpha.800"
                 _hover={{ color: "#ff8ab0", pl: 2, transition: "all 0.2s" }}
                 transition="all 0.2s"
               >
-                → Politique RGPD
+                → Politique de confidentialité
               </CLink>
             </VStack>
           </VStack>

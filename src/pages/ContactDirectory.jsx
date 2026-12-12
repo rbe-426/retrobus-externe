@@ -1,5 +1,4 @@
 import {
-  Badge,
   Box,
   Button,
   Card,
@@ -83,9 +82,6 @@ export default function ContactDirectory() {
       <Box minH="calc(100vh - 64px)" py={{ base: 10, md: 12 }} bg={RBE_COLORS.surface}>
         <Container maxW="container.lg">
           <VStack spacing={4} textAlign="center" mb={{ base: 10, md: 12 }}>
-            <Badge bg={RBE_COLORS.raspberryPastel} color={RBE_COLORS.deep} fontSize="sm" px={3} py={1} borderRadius="full">
-              RétroBus Essonne
-            </Badge>
             <Heading as="h1" size="2xl" color={RBE_COLORS.raspberry}>
               Nous contacter
             </Heading>

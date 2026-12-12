@@ -215,10 +215,6 @@ export default function NousSoutenir() {
           <VStack spacing={8} align="stretch">
             {/* Header */}
             <VStack className="page-header" spacing={4} textAlign="center" pb={2}>
-              <HStack color="var(--rbe-red)" fontSize="sm" fontWeight="700" textTransform="uppercase" letterSpacing="0.08em">
-                <Icon as={FiHeart} />
-                <Text>Soutenir l'association</Text>
-              </HStack>
               <Heading as="h1" size="2xl" className="page-title">Nous soutenir</Heading>
               <Text fontSize="lg" color={mutedText} maxW="2xl">
                 Votre aide nous permet de réparer, entretenir et montrer les bus historiques de notre région.

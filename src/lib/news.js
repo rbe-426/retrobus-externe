@@ -1,8 +1,10 @@
 import { apiUrl } from './api.js';
 
 export const normalizeNewsArticle = (article) => {
-  const media = Array.isArray(article.media) ? article.media : [];
-  const cover = article.imageUrl || media.find((item) => item.type === 'image' && item.url)?.url;
+  const media = (Array.isArray(article.media) ? article.media : [])
+    .filter((item) => item?.url)
+    .map((item) => ({ ...item, url: resolveNewsMediaUrl(item.url) }));
+  const cover = resolveNewsMediaUrl(article.imageUrl) || media.find((item) => item.type === 'image')?.url;
 
   return {
     ...article,
@@ -16,6 +18,8 @@ export const normalizeNewsArticle = (article) => {
     content: article.content || article.body || '',
   };
 };
+
+export const resolveNewsMediaUrl = (url) => url?.startsWith('/uploads/') ? apiUrl(url) : url;
 
 export async function fetchPublicNews() {
   const response = await fetch(apiUrl('/public/news'));

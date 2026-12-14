@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Link as RouterLink, Navigate, useParams } from 'react-router-dom';
+import { Link as RouterLink, Navigate, useLocation, useParams } from 'react-router-dom';
 import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
 import {
@@ -18,7 +18,7 @@ import {
 import { FiArrowLeft, FiArrowRight, FiCalendar } from 'react-icons/fi';
 import SEO, { jsonLdSchemas } from '../components/SEO.jsx';
 import { actualites } from '../data/actualites.js';
-import { fetchPublicNews } from '../lib/news.js';
+import { fetchPublicNews, resolveNewsMediaUrl } from '../lib/news.js';
 
 const formatDate = (date) => new Intl.DateTimeFormat('fr-FR', {
   day: 'numeric',
@@ -26,23 +26,33 @@ const formatDate = (date) => new Intl.DateTimeFormat('fr-FR', {
   year: 'numeric',
 }).format(new Date(`${date}T12:00:00`));
 
-const PublicArticleImage = ({ title, alt, ...props }) => {
+const PublicArticleImage = ({ title, alt, src, ...props }) => {
   const width = /^width:(33%|50%|100%)$/.test(title || '') ? title.slice(6) : '100%';
-  return <Image {...props} alt={alt || ''} w={width} maxW="100%" mx={0} />;
+  return <Image {...props} src={resolveNewsMediaUrl(src)} alt={alt || ''} w={width} maxW="100%" mx={0} />;
 };
+
+const PublicArticleLink = ({ href, children }) => (
+  <a href={resolveNewsMediaUrl(href)}>{children}</a>
+);
 
 export default function ActualiteArticle() {
   const { slug } = useParams();
+  const location = useLocation();
   const [article, setArticle] = useState(null);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
+    let active = true;
     fetchPublicNews()
-      .then((news) => setArticle(
+      .then((news) => active && setArticle(
         news.find((item) => item.id === slug || item.legacyId === slug) || actualites.find((item) => item.slug === slug) || null
       ))
-      .catch(() => setArticle(actualites.find((item) => item.slug === slug) || null))
-      .finally(() => setLoading(false));
+      .catch((error) => {
+        console.error('Chargement de l’actualité impossible :', error);
+        if (active) setArticle(actualites.find((item) => item.slug === slug) || null);
+      })
+      .finally(() => { if (active) setLoading(false); });
+    return () => { active = false; };
   }, [slug]);
 
   if (loading) return null;
@@ -51,7 +61,11 @@ export default function ActualiteArticle() {
     return <Navigate to="/actualites" replace />;
   }
 
-  const url = `https://www.association-rbe.fr/actualites/${article.slug}`;
+  if (article.slug && slug === article.legacyId && slug !== article.slug) {
+    return <Navigate to={{ pathname: `/actualites/${article.slug}`, search: location.search, hash: location.hash }} replace />;
+  }
+
+  const url = `https://www.association-rbe.fr/actualites/${article.slug || article.id}`;
 
   return (
     <>
@@ -65,7 +79,7 @@ export default function ActualiteArticle() {
         jsonLd={jsonLdSchemas.article({
           title: article.title,
           description: article.excerpt,
-          image: `https://www.association-rbe.fr${article.image}`,
+          image: new URL(article.image, 'https://www.association-rbe.fr').href,
           publishedAt: article.publishedAt,
         })}
       />
@@ -91,9 +105,9 @@ export default function ActualiteArticle() {
 
               {article.content ? (
                 <Box color="#475569" sx={{ '& h1, & h2, & h3': { color: '#d30c4c', marginTop: 6, marginBottom: 3 }, '& p': { marginBottom: 4, lineHeight: 'tall' }, '& img': { maxWidth: '100%', borderRadius: '6px', marginTop: 5, marginBottom: 2 }, '& a': { color: '#be003c', textDecoration: 'underline' } }}>
-                  <ReactMarkdown remarkPlugins={[remarkGfm]} components={{ img: PublicArticleImage }}>{article.content}</ReactMarkdown>
+                  <ReactMarkdown remarkPlugins={[remarkGfm]} components={{ img: PublicArticleImage, a: PublicArticleLink }}>{article.content}</ReactMarkdown>
                 </Box>
-              ) : article.sections.map((section) => (
+              ) : (article.sections || []).map((section) => (
                 <Box key={section.title}>
                   <Heading as="h2" size="md" color="#d30c4c" mb={3}>{section.title}</Heading>
                   <VStack align="stretch" spacing={3} color="#475569" lineHeight="tall">
@@ -101,6 +115,26 @@ export default function ActualiteArticle() {
                   </VStack>
                 </Box>
               ))}
+
+              {article.media?.length > 0 && (
+                <VStack as="section" align="stretch" spacing={5} aria-label="Médias et pièces jointes">
+                  <Heading as="h2" size="md" color="#d30c4c">Médias et pièces jointes</Heading>
+                  {article.media.map((media, index) => (
+                    <Box key={`${media.url}-${index}`}>
+                      {media.type === 'image' ? (
+                        <Image src={media.url} alt={media.caption || media.originalName || article.title} maxW="100%" borderRadius="md" loading="lazy" />
+                      ) : media.type === 'video' ? (
+                        <Box as="video" src={media.url} controls preload="metadata" maxW="100%" aria-label={media.caption || media.originalName || 'Vidéo'} />
+                      ) : (
+                        <Button as="a" href={media.url} target="_blank" rel="noopener noreferrer" variant="outline" color="#9f063a" whiteSpace="normal" height="auto" py={3}>
+                          {media.originalName || media.filename || 'Ouvrir la pièce jointe'}
+                        </Button>
+                      )}
+                      {media.caption && <Text color="#475569" mt={2}>{media.caption}</Text>}
+                    </Box>
+                  ))}
+                </VStack>
+              )}
 
               {article.relatedLinks && (
                 <Stack direction={{ base: 'column', sm: 'row' }} spacing={3} pt={2}>

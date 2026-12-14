@@ -12,6 +12,10 @@ Servis tels quels sous `/assets/...`. Les chemins `/assets/team/` et `/assets/ph
 | `omsi/` | Visuels de l'add-on OMSI (noms sans extension, résolus par `CompatImg`). |
 | `event_jep26/` | Visuels de l'événement JEP 2026. |
 
+La plaque du 920 (`FG-920-RE`) utilise le visuel fourni `branding/immat_920.png`
+dans le parc et les inscriptions aux événements, sans génération de plaque.
+L'icône `branding/920_icone.png` de la fiche détail reste inchangée.
+
 À la racine de `public/` : uniquement les fichiers qui doivent y rester (favicon, `manifest.json`, `robots.txt`, `sitemap.xml`, `ads.txt`, `_headers`, vérifications Google, `hero_rentree.jpg` utilisé par les actualités).
 
 Images importées par le code (traitées par Vite) : `src/assets/branding/`.

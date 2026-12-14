@@ -49,7 +49,7 @@ export default function Actualites() {
         jsonLd={jsonLdSchemas.itemList(articles.map((actualite) => ({
           name: actualite.title,
           url: `https://www.association-rbe.fr/actualites/${actualite.slug || actualite.id}`,
-          image: `https://www.association-rbe.fr${actualite.image}`,
+          image: new URL(actualite.image, 'https://www.association-rbe.fr').href,
         })), 'Actualités RétroBus Essonne')}
         image="/hero_rentree.jpg"
       />
